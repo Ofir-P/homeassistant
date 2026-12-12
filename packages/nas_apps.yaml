@@ -1,0 +1,130 @@
+# NAS apps (Synology 10.0.0.153) served inside HA via hass_ingress.
+# No app settings (URL base etc.) were changed - paths are rewritten here instead.
+# Not included: Cleanuparr (not needed), Tautulli (absolute redirects), Seerr (no subpath support).
+ingress:
+  tg_downloader:
+    title: TG Downloader
+    icon: mdi:send-circle
+    url: http://10.0.0.153:8765
+    rewrite:
+      - mode: body
+        name: ^text/(html|css)
+        match: (["'`])/(api|static|manifest)
+        replace: \1$http_x_ingress_path/\2
+  qbittorrent:
+    title: qBittorrent
+    icon: mdi:download-network
+    url: http://10.0.0.153:8080
+    headers:
+      host: 10.0.0.153:8080
+      origin: http://10.0.0.153:8080
+      referer: http://10.0.0.153:8080/
+    rewrite:
+      - mode: header
+        name: ^Location$
+        match: ^(https?://[^/]+)?/(?!api/ingress/)
+        replace: $http_x_ingress_path/
+  sonarr:
+    title: Sonarr
+    icon: mdi:television-classic
+    url: http://10.0.0.153:8989
+    headers:
+      host: 10.0.0.153:8989
+      accept-encoding: identity
+    rewrite:
+      - mode: body
+        name: ^application/json
+        path: ^/initialize\.json
+        match: '"(urlBase|apiRoot)": "'
+        replace: '"\1": "$http_x_ingress_path'
+      - mode: header
+        name: ^Location$
+        match: ^(https?://[^/]+)?/(?!api/ingress/)
+        replace: $http_x_ingress_path/
+      - mode: body
+        name: ^text/(html|css)
+        match: "urlBase: ''"
+        replace: "urlBase: '$http_x_ingress_path'"
+      - mode: body
+        name: ^text/(html|css)
+        match: (href|src)="/(Content|index-|favicon)
+        replace: \1="$http_x_ingress_path/\2
+      - mode: body
+        name: ^text/(html|css)
+        match: (url\(["']?)/Content/
+        replace: \1$http_x_ingress_path/Content/
+  radarr:
+    title: Radarr
+    icon: mdi:movie-open
+    url: http://10.0.0.153:7878
+    headers:
+      host: 10.0.0.153:7878
+      accept-encoding: identity
+    rewrite:
+      - mode: body
+        name: ^application/json
+        path: ^/initialize\.json
+        match: '"(urlBase|apiRoot)": "'
+        replace: '"\1": "$http_x_ingress_path'
+      - mode: header
+        name: ^Location$
+        match: ^(https?://[^/]+)?/(?!api/ingress/)
+        replace: $http_x_ingress_path/
+      - mode: body
+        name: ^text/(html|css)
+        match: "urlBase: ''"
+        replace: "urlBase: '$http_x_ingress_path'"
+      - mode: body
+        name: ^text/(html|css)
+        match: (href|src)="/(Content|index-|favicon)
+        replace: \1="$http_x_ingress_path/\2
+      - mode: body
+        name: ^text/(html|css)
+        match: (url\(["']?)/Content/
+        replace: \1$http_x_ingress_path/Content/
+  prowlarr:
+    title: Prowlarr
+    icon: mdi:magnify
+    url: http://10.0.0.153:9696
+    headers:
+      host: 10.0.0.153:9696
+      accept-encoding: identity
+    rewrite:
+      - mode: body
+        name: ^application/json
+        path: ^/initialize\.json
+        match: '"(urlBase|apiRoot)": "'
+        replace: '"\1": "$http_x_ingress_path'
+      - mode: header
+        name: ^Location$
+        match: ^(https?://[^/]+)?/(?!api/ingress/)
+        replace: $http_x_ingress_path/
+      - mode: body
+        name: ^text/(html|css)
+        match: "urlBase: ''"
+        replace: "urlBase: '$http_x_ingress_path'"
+      - mode: body
+        name: ^text/(html|css)
+        match: (href|src)="/(Content|index-|favicon)
+        replace: \1="$http_x_ingress_path/\2
+      - mode: body
+        name: ^text/(html|css)
+        match: (url\(["']?)/Content/
+        replace: \1$http_x_ingress_path/Content/
+  bazarr:
+    title: Bazarr
+    icon: mdi:subtitles
+    url: http://10.0.0.153:8088
+    rewrite:
+      - mode: header
+        name: ^Location$
+        match: ^(https?://[^/]+)?/(?!api/ingress/)
+        replace: $http_x_ingress_path/
+      - mode: body
+        name: ^text/(html|css)
+        match: <base href="/"
+        replace: <base href="$http_x_ingress_path/"
+      - mode: body
+        name: ^text/(html|css)
+        match: ("baseUrl":\s*)""
+        replace: \1"$http_x_ingress_path"
