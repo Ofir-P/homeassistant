@@ -5,8 +5,7 @@ command_line:
     device_class: connectivity
     icon: mdi:video
     command: >-
-      curl -s -o /dev/null -m 10 -w '%{http_code}'
-      'http://localhost:8123/api/camera_proxy/camera.parking_parking?token={{ state_attr("camera.parking_parking", "access_token") }}'
+      sh -c '{% set t = state_attr("camera.parking_parking", "access_token") %}{% if t %}curl -s -o /dev/null -m 10 -w "%{http_code}" "http://localhost:8123/api/camera_proxy/camera.parking_parking?token={{ t }}"{% else %}echo 000{% endif %}'
     command_timeout: 15
     scan_interval: 60
     value_template: "{{ 'ON' if value == '200' else 'OFF' }}"

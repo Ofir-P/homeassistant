@@ -5,7 +5,6 @@ template:
           {% set recently_added = 'Recently Added' %}
           {% set paused_timeout_minutes = 15 %}
           {% set media_players = [
-            states.media_player.plex_plex_for_android_mobile_honor_magic5_pro,
             states.media_player.plex_plex_for_android_mobile_incredible_4g_lte,
             states.media_player.plex_plex_for_android_tv_km2_plus_2,
             states.media_player.plex_plex_for_android_tv_0,
@@ -36,13 +35,12 @@ template:
         options: >
           {% set recently_added = ['Recently Added'] %}
           {% set media_players = [
-            states.media_player.plex_plex_for_android_mobile_honor_magic5_pro,
             states.media_player.plex_plex_for_android_mobile_incredible_4g_lte,
             states.media_player.plex_plex_for_android_tv_km2_plus_2,
             states.media_player.plex_plex_for_android_tv_0,
             states.media_player.plex_plex_for_android_tv_g1_eea,
             states.media_player.plex_plex_for_windows_ofirp_lp] %}
-          {{ recently_added + media_players | map(attribute='name') | list }}
+          {{ recently_added + (media_players | select | map(attribute='name') | list) }}
         select_option:
           action: select.select_option
           target:
