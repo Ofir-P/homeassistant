@@ -59,8 +59,8 @@ devices:
     friendly_name: Living Room Presence Sensor
     description: Presence - located on top of eufy HomeBase
   '0xbc026efffe8436d2':
-    friendly_name: Clothes Dryer
-    description: plug next to Laundry Machine
+    friendly_name: Guest Shower Echo Plug
+    description: next to sink on guest shower
   '0xa4c138a3afc34202':
     friendly_name: Kitchen Temperature Sensor
     description: Above Electric Curtain Motor
