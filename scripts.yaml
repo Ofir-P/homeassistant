@@ -1546,7 +1546,8 @@ shopping_move_item:
   - variables:
       sel: '{{ states(''input_select.shopping_move_item'') }}'
       m: '{{ {''קניות'': ''todo.shopping_list'', ''סופר פארם'': ''todo.super_pharm'',
-        ''KSP'': ''todo.ksp'', ''Online Shopping'': ''todo.online_shopping''} }}'
+        ''KSP'': ''todo.ksp'', ''Online Shopping'': ''todo.online_shopping'', ''חנויות
+        לבית'': ''todo.home_stores''} }}'
   - variables:
       src_ent: '{{ m[sel.split('' › '')[0]] }}'
       dst_ent: '{{ m[states(''input_select.shopping_move_to'')] }}'
